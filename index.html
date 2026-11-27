@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="THE STUDY SIBLINGS - Near-Peer Learning and Mentorship">
+  <title>THE STUDY SIBLINGS | Learn Together</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./java.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#" class="brand" data-page="dashboard">
+      <span class="brand-icon">SS</span>
+      <span>
+        <strong>THE STUDY SIBLINGS</strong>
+        <small>Near-Peer Learning & Mentorship</small>
+      </span>
+    </a>
+
+    <div class="role-switch">
+      <label for="roleSelect">View as</label>
+      <select id="roleSelect">
+        <option value="student">Student</option>
+        <option value="parent">Parent</option>
+        <option value="mentor">Mentor / Admin</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-heading">MENU</div>
+
+      <nav>
+        <button class="nav-link active" data-page="dashboard">🏠 Dashboard</button>
+        <button class="nav-link" data-page="lessons">📚 Explore Lessons</button>
+        <button class="nav-link" data-page="practice">✍️ Practice & Quizzes</button>
+        <button class="nav-link" data-page="progress">📈 My Progress</button>
+        <button class="nav-link" data-page="mentors">🌟 Our Mentors</button>
+        <button class="nav-link" data-page="request">💬 Request a Mentor</button>
+        <button class="nav-link" data-page="enroll">📝 Enrollment</button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span>💡</span>
+        <strong>Learning is a journey.</strong>
+        <p>Keep asking questions and keep growing!</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <!-- STUDENT DASHBOARD -->
+      <section class="page active" id="dashboard">
+        <div class="welcome-banner">
+          <div>
+            <p class="eyebrow">WELCOME TO YOUR LEARNING SPACE</p>
+            <h1>Learn together. Grow together. 🚀</h1>
+            <p>Build confidence in Integrated Science with lessons, practice and mentorship.</p>
+            <button class="btn btn-light" data-go="lessons">Explore lessons →</button>
+          </div>
+          <div class="welcome-art">📚</div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <h2>Your learning dashboard</h2>
+            <p>Everything you need to keep learning.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon purple">📖</span>
+            <div><strong id="completedCount">0</strong><p>Lessons completed</p></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon yellow">✍️</span>
+            <div><strong id="quizCount">0</strong><p>Quizzes attempted</p></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon green">📊</span>
+            <div><strong id="progressPercent">0%</strong><p>Learning progress</p></div>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <h2>Explore Integrated Science</h2>
+            <p>Choose an area and discover what you can learn.</p>
+          </div>
+        </div>
+
+        <div class="subject-grid">
+          <button class="subject-card chemistry" data-subject="Chemistry">
+            <span class="subject-emoji">🧪</span>
+            <h3>Chemistry</h3>
+            <p>Explore matter, elements, compounds and chemical changes.</p>
+            <span class="card-link">Explore Chemistry →</span>
+          </button>
+
+          <button class="subject-card biology" data-subject="Biology">
+            <span class="subject-emoji">🧬</span>
+            <h3>Biology</h3>
+            <p>Understand living organisms, cells and life processes.</p>
+            <span class="card-link">Explore Biology →</span>
+          </button>
+
+          <button class="subject-card physics" data-subject="Physics">
+            <span class="subject-emoji">⚡</span>
+            <h3>Physics</h3>
+            <p>Discover energy, forces, waves and the physical world.</p>
+            <span class="card-link">Explore Physics →</span>
+          </button>
+
+          <button class="subject-card investigation" data-subject="Scientific Investigation">
+            <span class="subject-emoji">🔬</span>
+            <h3>Scientific Investigation</h3>
+            <p>Develop laboratory skills and scientific thinking.</p>
+            <span class="card-link">Explore Investigation →</span>
+          </button>
+        </div>
+
+        <div class="bottom-grid">
+          <article class="content-card">
+            <h3>🌟 Need some extra help?</h3>
+            <p>Our mentors are here to guide you through challenging topics.</p>
+            <button class="btn btn-primary" data-go="request">Request a mentor</button>
+          </article>
+          <article class="content-card">
+            <h3>🎯 Keep practising</h3>
+            <p>Test your understanding with short Integrated Science quizzes.</p>
+            <button class="btn btn-outline" data-go="practice">Try a quiz</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- LESSONS -->
+      <section class="page" id="lessons">
+        <div class="page-heading">
+          <p class="eyebrow">YOUR LEARNING LIBRARY</p>
+          <h1>Explore lessons 📚</h1>
+          <p>All Integrated Science topics from Grades 7, 8 and 9, organised by subject.</p>
+        </div>
+
+        <div class="filter-row" id="subjectFilters">
+          <button class="filter-btn active" data-filter="All">All topics</button>
+          <button class="filter-btn" data-filter="Chemistry">Chemistry</button>
+          <button class="filter-btn" data-filter="Biology">Biology</button>
+          <button class="filter-btn" data-filter="Physics">Physics</button>
+          <button class="filter-btn" data-filter="Scientific Investigation">Scientific Investigation</button>
+        </div>
+
+        <div class="search-row">
+          <input type="search" id="lessonSearch" placeholder="Search for a topic...">
+          <span id="topicCount"></span>
+        </div>
+
+        <div class="lesson-grid" id="lessonGrid"></div>
+      </section>
+
+      <!-- PRACTICE -->
+      <section class="page" id="practice">
+        <div class="page-heading">
+          <p class="eyebrow">TEST YOUR UNDERSTANDING</p>
+          <h1>Practice & Quizzes ✍️</h1>
+          <p>Answer questions and see how well you understand Integrated Science.</p>
+        </div>
+
+        <div class="content-card quiz-card">
+          <div class="quiz-top">
+            <span class="pill">Integrated Science</span>
+            <span id="quizProgress">Question 1</span>
+          </div>
+          <h2 id="questionText">Loading question...</h2>
+          <div id="answerOptions" class="answer-options"></div>
+          <p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p>
+          <div class="quiz-actions">
+            <button class="btn btn-primary" id="nextQuestion">Next question</button>
+            <button class="btn btn-outline" id="restartQuiz">Restart quiz</button>
+          </div>
+          <p id="quizResult" class="quiz-result"></p>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section class="page" id="progress">
+        <div class="page-heading">
+          <p class="eyebrow">YOUR ACHIEVEMENTS</p>
+          <h1>My Progress 📈</h1>
+          <p>Keep track of the lessons and quizzes you have completed.</p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">📖</span><div><strong id="progressLessons">0</strong><p>Lessons completed</p></div></article>
+          <article class="stat-card"><span class="stat-icon yellow">✍️</span><div><strong id="progressQuizzes">0</strong><p>Quizzes attempted</p></div></article>
+          <article class="stat-card"><span class="stat-icon green">🏆</span><div><strong id="averageScore">0%</strong><p>Average quiz score</p></div></article>
+        </div>
+
+        <article class="content-card">
+          <h2>Overall learning progress</h2>
+          <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+          <p id="progressDescription">You have completed 0 lessons.</p>
+        </article>
+
+        <article class="content-card">
+          <h2>Completed lessons</h2>
+          <div id="completedList" class="simple-list">No completed lessons yet.</div>
+        </article>
+      </section>
+
+      <!-- MENTORS -->
+      <section class="page" id="mentors">
+        <div class="page-heading">
+          <p class="eyebrow">MEET THE TEAM</p>
+          <h1>Our Mentors 🌟</h1>
+          <p>Meet the people behind your learning journey.</p>
+        </div>
+        <div class="mentor-grid" id="mentorGrid"></div>
+      </section>
+
+      <!-- MENTOR REQUEST -->
+      <section class="page" id="request">
+        <div class="page-heading">
+          <p class="eyebrow">WE ARE HERE TO HELP</p>
+          <h1>Request a Mentor 💬</h1>
+          <p>Tell us which topic you need help understanding.</p>
+        </div>
+
+        <form id="mentorRequestForm" class="form-card">
+          <label for="requestStudent">Your name</label>
+          <input id="requestStudent" required placeholder="Enter your name">
+
+          
+
+          <label for="requestSubject">Subject area</label>
+          <select id="requestSubject" required>
+            <option value="">Choose a subject</option>
+            <option>Chemistry</option><option>Biology</option><option>Physics</option><option>Scientific Investigation</option>
+          </select>
+
+          <label for="requestTopic">Topic you need help with</label>
+          <input id="requestTopic" required placeholder="e.g. Movement of materials in and out of the cell">
+
+          <label for="preferredMentor">Preferred mentor</label>
+          <select id="preferredMentor">
+            <option value="Any available mentor">Any available mentor</option>
+          </select>
+
+          <label for="requestMessage">What would you like help with? (optional)</label>
+          <textarea id="requestMessage" rows="4" placeholder="Tell us what you find difficult..."></textarea>
+
+          <button class="btn btn-primary" type="submit">Submit mentor request</button>
+          <p id="requestFeedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- ENROLLMENT -->
+      <section class="page" id="enroll">
+        <div class="page-heading">
+          <p class="eyebrow">JOIN THE STUDY SIBLINGS</p>
+          <h1>Student Enrollment 📝</h1>
+          <p>Register your interest in our Integrated Science learning programme.</p>
+        </div>
+
+        <form id="enrollmentForm" class="form-card">
+          <label for="studentName">Student's full name</label>
+          <input id="studentName" required placeholder="Enter student's name">
+
+          <label for="studentGrade">Grade</label>
+          <select id="studentGrade" required>
+            <option value="">Select grade</option>
+            <option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+          </select>
+
+          <label for="parentName">Parent / Guardian name</label>
+          <input id="parentName" required placeholder="Enter parent or guardian name">
+
+          <label for="parentContact">Parent / Guardian contact</label>
+          <input id="parentContact" type="tel" required placeholder="Phone number">
+
+          <label for="enrollmentInterest">Area needing support</label>
+          <select id="enrollmentInterest" required>
+            <option value="">Choose an area</option>
+            <option>Chemistry</option><option>Biology</option><option>Physics</option><option>Scientific Investigation</option><option>All areas</option>
+          </select>
+
+          <button class="btn btn-primary" type="submit">Submit enrollment</button>
+          <p id="enrollmentFeedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- PARENT DASHBOARD -->
+      <section class="page" id="parent">
+        <div class="page-heading">
+          <p class="eyebrow">PARENT SPACE</p>
+          <h1>Learner Overview 👨‍👩‍👧</h1>
+          <p>View enrollment records and learning activity recorded on this device.</p>
+        </div>
+        <article class="content-card">
+          <h2>Enrolled learners</h2>
+          <div id="parentEnrollments" class="simple-list"></div>
+        </article>
+        <article class="content-card">
+          <h2>Learning activity</h2>
+          <p id="parentProgress">No learning activity recorded yet.</p>
+        </article>
+      </section>
+
+      <!-- MENTOR / ADMIN DASHBOARD -->
+      <section class="page" id="admin">
+        <div class="page-heading">
+          <p class="eyebrow">MENTOR & ADMIN SPACE</p>
+          <h1>Programme Dashboard 🧑‍🏫</h1>
+          <p>Review enrollment records and manage learner support requests.</p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">📝</span><div><strong id="adminEnrollmentCount">0</strong><p>Enrollments</p></div></article>
+          <article class="stat-card"><span class="stat-icon yellow">💬</span><div><strong id="adminRequestCount">0</strong><p>Mentor requests</p></div></article>
+          <article class="stat-card"><span class="stat-icon green">⏳</span><div><strong id="pendingCount">0</strong><p>Pending requests</p></div></article>
+        </div>
+
+        <article class="content-card">
+          <h2>Mentor requests</h2>
+          <div id="adminRequests" class="request-list"></div>
+        </article>
+
+        <article class="content-card">
+          <h2>Enrollment records</h2>
+          <div id="adminEnrollments" class="request-list"></div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal" id="lessonModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal" aria-label="Close lesson">×</button>
+      <span class="pill" id="modalSubject"></span>
+      <p class="eyebrow" id="modalGrade"></p>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+
+      <div class="lesson-section">
+        <h3>What you will learn</h3>
+        <ul id="modalOutcomes"></ul>
+      </div>
+
+      <div class="lesson-section">
+        <h3>Lesson notes</h3>
+        <p id="modalNotes"></p>
+      </div>
+
+      <div class="lesson-section">
+        <h3>Remember</h3>
+        <p id="modalRemember"></p>
+      </div>
+
+      <button class="btn btn-primary" id="completeLesson">Mark lesson as complete</button>
+      <p id="modalFeedback" class="form-feedback"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 THE STUDY SIBLINGS · Near-Peer Learning & Mentorship</p>
+    <p>Learn together. Grow together. 🌱</p>
+  </footer>
+
+</body>
+</html>
